@@ -16,8 +16,30 @@ input = []
 output = list can not blank
 """
 
-
 class Solution:
 
     def find_max_index(self, numbers: list) -> int | str:
-        pass
+        if not numbers:
+            return "list can not blank"
+
+        max_number = numbers[0]
+        max_index = 0
+
+        for index, number in enumerate(numbers):
+            if number > max_number:
+                max_number = number
+                max_index = index
+
+        return max_index
+
+'''
+numbers_input = input("Enter a number separated by comma: ")
+
+if numbers_input.strip():
+    numbers = [int(numbers.strip()) for numbers in numbers_input.split(',')]
+else:
+    numbers = []
+
+result = Solution().find_max_index(numbers)
+print(f"index of maximum number in list: {result}")
+'''
